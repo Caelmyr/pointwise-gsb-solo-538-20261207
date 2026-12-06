@@ -5,7 +5,7 @@ import {compatible,inspect,maxGap,ringWindows} from '../src/windows.mjs';
 import {bounds,cycles,plan,score} from '../src/orders.mjs';
 import {append,choose,newRing,replay,sealRing,setBounds} from '../src/journal.mjs';
 import {evaluate,load,read,verify} from '../src/receiver.mjs';
-import {archive,nativeAudio,open,originalCsv,pngCounts,receivingCsv,stationAudio} from '../src/archive.mjs';
+import {archive,nativeAudio,open,originalCsv,pngCounts,receivingCsv,stationAudio,visa} from '../src/archive.mjs';
 const lot='ring-demo-fixture';
 const mount=(session,bits)=>[...bits].reduce((a,bit)=>append(a,Number(bit)),session);
 const prefix=()=>mount(newRing(lot),'0000');
@@ -96,7 +96,7 @@ test('archive / local missing sample and window remain empty',()=>{
 });
 test('archive / a real partial source and first half restore independently',()=>{
  const a=completed(),r=read(a,load(a,'Direct'));
- assert.deepEqual(open(JSON.parse(JSON.stringify(archive(a,[r])))),{session:a,runs:[r]});assert.equal(nativeAudio(prefix()).length,44+4*width*2);
+ assert.deepEqual(open(JSON.parse(JSON.stringify(archive(a,[r])))),{session:a,runs:[{...r,visa:visa(a,r)}]});assert.equal(nativeAudio(prefix()).length,44+4*width*2);
 });
 test('archive / duplicate result or altered source edge is refused',()=>{
  const a=completed(),r=read(a,load(a,'Direct'));assert.throws(()=>open(archive(a,[r,r])),/Duplicate/);

@@ -1,16 +1,22 @@
-export const order=4;
-export const size=2**order;
 export const width=320;
 export const pulseLength=8;
 export const rate=8000;
 export const level=4000;
-export const guide='0000001000111010';
-export const triggers=Object.freeze(['0101','1010','1100']);
 export const docks=Object.freeze(['Direct','Offset','Hood']);
-export const testRings=Object.freeze(['0000101111010011','0000101110010111']);
+export const specs=Object.freeze({
+  4:Object.freeze({order:4,size:16,guide:'0000001000111010',triggers:Object.freeze(['0101','1010','1100']),bounds:Object.freeze({edits:7,gap:10}),flip:Object.freeze([9,13]),hood:13,testRings:Object.freeze(['0000101111010011','0000101110010111'])}),
+  5:Object.freeze({order:5,size:32,guide:'00000110010111001011000101011001',triggers:Object.freeze(['01111','01110','11000','10101']),bounds:Object.freeze({edits:10,gap:16}),flip:Object.freeze([23,24]),hood:24,testRings:Object.freeze(['00000110010101101110100010011111','00000110010101101110100100011111'])}),
+});
+export function specFor(order){const spec=specs[order];if(!spec)throw new RangeError('Unknown physical ring order.');return spec;}
+export function specForSize(size){const spec=Object.values(specs).find(candidate=>candidate.size===size);if(!spec)throw new RangeError('Unknown physical ring size.');return spec;}
+export const order=specs[4].order;
+export const size=specs[4].size;
+export const guide=specs[4].guide;
+export const triggers=specs[4].triggers;
+export const testRings=specs[4].testRings;
 
-export function bead(slot,bit) {
-  if (!Number.isInteger(slot) || slot<0 || slot>=size || ![0,1].includes(bit)) throw new RangeError('Invalid physical slot or signed bead.');
+export function bead(slot,bit,spec=specs[4]) {
+  if (!Number.isInteger(slot) || slot<0 || slot>=spec.size || ![0,1].includes(bit)) throw new RangeError('Invalid physical slot or signed bead.');
   return {slot,kind:bit?'positive':'negative',bit,drive:(bit?1:-1)*level};
 }
 
@@ -33,10 +39,11 @@ export function infer(raw) {
 
 export function microphone(seal,dock,slot) {
   if (!docks.includes(dock)) throw new RangeError('Unknown receiving head.');
+  const spec=specForSize(seal.events.length);
   const physical=seal.events[slot];
   if (!physical || physical.slot!==slot) throw new RangeError('Misaligned physical slot.');
-  if (dock==='Hood' && slot===13) return {slot,samples:null};
-  const flip=dock==='Offset' && [9,13].includes(slot);
+  if (dock==='Hood' && slot===spec.hood) return {slot,samples:null};
+  const flip=dock==='Offset' && spec.flip.includes(slot);
   return {slot,samples:wave(physical.drive*(flip?-1:1))};
 }
 

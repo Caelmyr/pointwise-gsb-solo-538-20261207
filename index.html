@@ -10,16 +10,16 @@
   <header class="mast"><div><h1>Loop Cabinet</h1><p>Signed pulse workshop</p></div><output id="lot"></output></header>
   <main>
     <section class="panel deck" aria-labelledby="deck-heading">
-      <div class="head"><div><h2 id="deck-heading">Physical ring</h2><p id="deck-state"></p></div><button id="new" class="alt">New ring</button></div>
+      <div class="head"><div><h2 id="deck-heading">Physical ring</h2><p id="deck-state"></p></div><div class="actions"><select id="ring-size" aria-label="Physical ring size"><option value="4">16 slots</option><option value="5">32 slots</option></select><button id="new" class="alt">New ring</button></div></div>
       <div id="slots" aria-label="Live signed pulse slots" class="slots"></div>
       <div class="actions"><button id="bit-0">Mount − pulse</button><button id="bit-1">Mount + pulse</button><button id="seal" class="alt">Seal universal ring</button><button id="listen" class="alt">Listen</button></div>
       <p id="source-metric" class="message"></p>
       <div class="chart"><canvas id="old-chart" width="320" height="128" aria-label="Old three-slot histogram"></canvas></div>
-      <details><summary>All real four-slot windows</summary><div class="table"><table><thead><tr><th>Start slot</th><th>Signed window</th><th>Spans seam</th></tr></thead><tbody id="windows"></tbody></table></div></details>
+      <details><summary id="windows-summary">All real four-slot windows</summary><div class="table"><table><thead><tr><th>Start slot</th><th>Signed window</th><th>Spans seam</th></tr></thead><tbody id="windows"></tbody></table></div></details>
     </section>
     <section class="panel plan" aria-labelledby="plan-heading">
       <h2 id="plan-heading">Work orders</h2>
-      <p class="explain">Every four-slot window must occur once. Fee counts changed slots against the reference ring. Trigger distance includes the seam.</p>
+      <p class="explain" id="plan-explain">Every four-slot window must occur once. Fee counts changed slots against the reference ring. Trigger distance includes the seam.</p>
       <p class="guide">Reference <code id="guide"></code><br>Triggers <code id="triggers"></code></p>
       <form id="limits"><label>Maximum fee <input id="edits" type="number" min="0" max="16" required></label><label>Maximum trigger gap <input id="gap" type="number" min="1" max="16" required></label><button id="apply" class="alt">Apply limits</button></form>
       <p id="options-state" class="message"></p>
@@ -31,7 +31,8 @@
       <h2 id="receiver-heading">Independent microphones</h2>
       <div id="docks" class="actions"></div>
       <p id="decision" class="message"></p>
-      <div class="actions"><button id="read">Read next physical half</button><button id="local-wav" class="alt">Local signed WAV</button><button id="local-csv" class="alt">Local samples CSV</button></div>
+      <div class="actions"><button id="read">Read next physical half</button><button id="duty" class="alt">Duty bell check</button><button id="local-wav" class="alt">Local signed WAV</button><button id="local-csv" class="alt">Local samples CSV</button></div>
+      <p id="duty-note" class="message"></p>
       <details><summary>Local measurements</summary><div class="table"><table><thead><tr><th>Slot</th><th>Local signed PCM</th><th>Local window</th></tr></thead><tbody id="readings"></tbody></table></div></details>
     </section>
     <section class="panel handoff" aria-labelledby="handoff-heading">
