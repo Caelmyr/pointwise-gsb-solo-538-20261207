@@ -8,6 +8,7 @@
 </head>
 <body>
   <header class="mast"><div><h1>Loop Cabinet</h1><p>Signed pulse workshop</p></div><output id="lot"></output></header>
+  <nav class="topnav"><a href="index.html">Workshop</a><a href="inbox.html">Independent inbox</a></nav>
   <main>
     <section class="panel deck" aria-labelledby="deck-heading">
       <div class="head"><div><h2 id="deck-heading">Physical ring</h2><p id="deck-state"></p></div><button id="new" class="alt">New ring</button></div>
@@ -27,6 +28,26 @@
       <p id="chosen" class="message"></p><button id="release" class="alt">Release plan</button>
       <details><summary>All feasible rings</summary><div class="table"><table><thead><tr><th>Ring</th><th>Fee</th><th>Gap</th></tr></thead><tbody id="options"></tbody></table></div></details>
     </section>
+    <section class="panel disk" aria-labelledby="disk-heading">
+      <h2 id="disk-heading">Quick cue disk</h2>
+      <p class="explain">Same 16-slot original, one hard 1408-sample ring at 8 kHz mono PCM16. Intervals are real 80/88/96 samples including the seam. Built from the actual mounted source PCM — never from names or bead order.</p>
+      <div class="actions">
+        <button id="disk-experiment" class="alt">Equal 88 experiment</button>
+        <button id="disk-play-naive" class="alt">Play naive ring</button>
+        <button id="disk-play-head0" class="alt">Play head-0 calibrated</button>
+      </div>
+      <p id="disk-experiment-state" class="message"></p>
+      <form id="disk-limits">
+        <label>Max deviation (samples) <input id="disk-dev" type="number" min="0" max="48" step="8" value="16" required></label>
+        <label>Max change (SSD) <input id="disk-cost" type="number" min="0" step="1" value="500000000" required></label>
+        <label class="check"><input id="disk-equal" type="checkbox"> Equal-only</label>
+        <button id="disk-build" class="alt">Construct disk</button>
+      </form>
+      <p id="disk-state" class="message"></p>
+      <div class="table"><table><thead><tr><th>Piece</th><th>Max deviation</th><th>Change SSD</th><th></th></tr></thead><tbody id="disk-pieces"></tbody></table></div>
+      <details><summary>Actual emission clock book (adopted)</summary><div class="table"><table><thead><tr><th>Slot</th><th>Start sample</th><th>Gap in</th><th>Drive</th></tr></thead><tbody id="disk-clock"></tbody></table></div></details>
+      <p id="disk-tradeoff" class="message"></p>
+    </section>
     <section class="panel receive" aria-labelledby="receiver-heading">
       <h2 id="receiver-heading">Independent microphones</h2>
       <div id="docks" class="actions"></div>
@@ -36,7 +57,7 @@
     </section>
     <section class="panel handoff" aria-labelledby="handoff-heading">
       <h2 id="handoff-heading">Handoff</h2>
-      <div class="actions"><button id="archive">Download actual archive</button><button id="old" class="alt">Old histogram PNG</button><button id="source-wav" class="alt">Source signed WAV</button><button id="source-csv" class="alt">Source windows CSV</button><label class="file" for="open">Open archive or old PNG</label><input id="open" type="file" accept=".json,.png,application/json,image/png"></div>
+      <div class="actions"><button id="archive">Download actual archive</button><button id="disk-save" class="alt">Quick disk project</button><button id="old" class="alt">Old histogram PNG</button><button id="source-wav" class="alt">Source signed WAV</button><button id="source-csv" class="alt">Source windows CSV</button><label class="file" for="open">Open archive or old PNG</label><input id="open" type="file" accept=".json,.png,application/json,image/png"></div>
       <p id="status" class="message" role="status"></p>
     </section>
   </main>

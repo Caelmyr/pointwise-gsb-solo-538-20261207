@@ -4,10 +4,12 @@ import {plan,score} from './orders.mjs';
 import {append,choose,newRing,release,sealRing,setBounds,word} from './journal.mjs';
 import {evaluate,load,read} from './receiver.mjs';
 import {archive,nativeAudio,open,originalCsv,pngCounts,receivingCsv,stationAudio} from './archive.mjs';
+import {mountDisk} from './disk-app.mjs';
 
 const $=id=>document.getElementById(id);
 let session=newRing(),runs=[],active=null,player=null;
 const selected=()=>runs.find(r=>r.dock===active);
+const disk=mountDisk(()=>session,msg=>{$('status').textContent=msg;});
 $('guide').textContent=guide;$('triggers').textContent=triggers.join(', ');
 
 function node(tag,text,id) {
@@ -96,13 +98,13 @@ function receiver(){
   table('readings',run?.takes.flatMap(t=>t.rows.map(r=>[r.slot,r.samples?.[0]??'Covered',result.visible.find(w=>w.slot===r.slot)?.code]))??[]);
 }
 
-function render(){deck();orders();receiver();}
+function render(){deck();orders();receiver();disk.render();}
 function blob(data,type){return data instanceof Blob?data:new Blob([data],{type});}
 function download(name,data,type){
   const url=URL.createObjectURL(blob(data,type)), link=node('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-$('new').onclick=()=>act(()=>{session=newRing();runs=[];active=null;return 'A new empty physical ring is mounted.';});
-for(const bit of [0,1]) $(`bit-${bit}`).onclick=update(s=>append(s,bit),'Mounted one actual signed pulse.');
+$('new').onclick=()=>act(()=>{session=newRing();runs=[];active=null;disk.reset();return 'A new empty physical ring is mounted.';});
+for(const bit of [0,1]) $(`bit-${bit}`).onclick=update(s=>{const next=append(s,bit);disk.reset();return next;},'Mounted one actual signed pulse.');
 $('seal').onclick=update(sealRing,'Sealed the complete actual ring.');
 $('release').onclick=update(release,'Released the plan. Actual pulses remain mounted.');
 $('limits').onsubmit=e=>{e.preventDefault();update(s=>setBounds(s,{edits:Number($('edits').value),gap:Number($('gap').value)}),'Applied limits to the actual prefix.')();};
@@ -123,6 +125,6 @@ $('local-csv').onclick=()=>download('loop-local.csv',receivingCsv(session,select
 $('open').onchange=async e=>{
   const file=e.target.files[0];e.target.value='';if (!file) return;
   if (file.type==='image/png' || file.name.toLowerCase().endsWith('.png')) {$('status').textContent='Old histogram pending actual signed ring and source identity.';return;}
-  const text=await file.text();act(()=>{const packet=open(JSON.parse(text));session=packet.session;runs=packet.runs;active=runs.at(-1)?.dock??null;return 'Reopened and replayed actual evidence.';});
+  const text=await file.text();act(()=>{const packet=open(JSON.parse(text));session=packet.session;runs=packet.runs;active=runs.at(-1)?.dock??null;disk.reset();return 'Reopened and replayed actual evidence.';});
 };
 render();

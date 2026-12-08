@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Loop Cabinet · Independent inbox</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="inbox-page">
+  <header class="mast"><div><h1>Inbox</h1><p>Independent receiving station</p></div></header>
+  <nav class="topnav"><a href="index.html">Workshop</a><a href="inbox.html">Independent inbox</a></nav>
+  <main class="inbox-main">
+    <section class="panel" aria-labelledby="install-heading">
+      <h2 id="install-heading">1 · Install local original WAV</h2>
+      <p class="explain">A separately kept real 8 kHz / mono / PCM16 source WAV of all 16 slots (5120 samples). Nothing from the sender is trusted.</p>
+      <div class="actions"><label class="file" for="local-file">Install local source WAV</label><input id="local-file" type="file" accept=".wav,audio/wav,audio/wave,audio/x-wav"></div>
+      <p id="local-state" class="message">No local original installed.</p>
+    </section>
+    <section class="panel" aria-labelledby="candidate-heading">
+      <h2 id="candidate-heading">2 · Read candidate disk and clock book</h2>
+      <div class="actions">
+        <label class="file" for="disk-file">Received quick disk WAV</label><input id="disk-file" type="file" accept=".wav,audio/wav,audio/wave,audio/x-wav">
+        <label class="file" for="clock-file">Actual clock book JSON</label><input id="clock-file" type="file" accept=".json,application/json">
+      </div>
+      <p id="candidate-state" class="message">No candidate loaded.</p>
+      <div class="actions"><button id="verify" class="alt">Verify against local originals</button><button id="play-candidate">Play candidate PCM</button></div>
+      <p id="verdict" class="message" role="status"></p>
+      <details><summary>Last verification detail</summary><div id="verdict-detail" class="table"></div></details>
+    </section>
+    <section class="panel" aria-labelledby="snapshot-heading">
+      <h2 id="snapshot-heading">3 · Last accepted snapshot</h2>
+      <p class="explain">Only a fully verified reception replaces this snapshot. Rejected inputs never touch it.</p>
+      <p id="snapshot-state" class="message">Nothing accepted yet.</p>
+      <div class="actions">
+        <button id="save-inbox" class="alt">Download independent inbox archive</button>
+        <label class="file" for="open-inbox">Cold open inbox archive</label><input id="open-inbox" type="file" accept=".json,application/json">
+      </div>
+      <p id="inbox-status" class="message" role="status"></p>
+    </section>
+  </main>
+  <script type="module" src="src/inbox-app.mjs"></script>
+</body>
+</html>
